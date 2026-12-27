@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+runs/
+data/
+*.sqlite*
+*.jsonl
+*.log
+*.gz
+*.npz
+*.npy
+.env*
+*.pem
+*.key
+.pytest_cache/
