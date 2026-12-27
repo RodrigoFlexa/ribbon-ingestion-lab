@@ -103,3 +103,11 @@ cat runs/musique_reference_qwen14b/musique/oracle/summary.json
 Para retomar, interrompa com Ctrl+C, então repita o mesmo comando com o mesmo out. SQLite WAL armazena chamadas exatas, JSONL grava episódios completos e a ordem é validada. A configuração impede misturar dados, código e modelo distintos. O cache é compartilhado entre braços; custos lógicos de cada método e custos físicos de cache misses são separados. As chamadas de probe inicial e eventuais retries de transporte não entram no total de episódios. O arquivo comparison.txt é atualizado quando um dataset termina; report.py lê progresso ao vivo. Somente braços completos são pontuados. O relatório inclui P/R/F1 de identidade dos casos controlados, resolução pronominal, cobertura de âncoras, ponte e cadeia conectadas (proxy de recall), disponibilidade do candidato entre âncoras, acesso soft de um único salto, fan-out lexical, ruído, uso de LLM e tokens. Bootstrap pareado por questão para diferença de conectividade média por questão (não a média ponderada por arestas); não se faz inferência sobre precisão de identidade usando apenas pontes de benchmark.
 
 Depois de identificar configurações promissoras, a próxima campanha deve congelar ORBIT e comparar recuperação e QA com a mesma memória, RAG Dense e IRCoT Dense; isso deliberadamente não faz parte desta campanha de ingestão.
+
+## Segunda etapa: QA sobre todos os exemplos
+
+A campanha independente de memória × recuperação está implementada em `qa/`.
+Consulte [QA_FULL.md](QA_FULL.md) para expandir a ingestão ao corpus completo,
+cruzar as memórias selecionadas com ORBIT Original, b0, τ Lexical, τ Vector,
+Meet, PlanOnly e PlanReader, e avaliar todos os exemplos exportados dos dois
+benchmarks com RAG Dense e IRCoT Dense. Os scripts do piloto permanecem intactos.
