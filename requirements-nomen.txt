@@ -1,0 +1,4 @@
+-r requirements-qa.txt
+rank-bm25==0.2.2
+scipy>=1.10
+huggingface-hub>=0.30,<1
