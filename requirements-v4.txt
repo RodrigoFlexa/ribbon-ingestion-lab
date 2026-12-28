@@ -1,0 +1,4 @@
+-r requirements-qa.txt
+sentence-transformers>=5.2,<6
+rank-bm25==0.2.2
+huggingface-hub>=0.30,<1
